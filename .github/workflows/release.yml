@@ -25,17 +25,17 @@ jobs:
       RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ inputs.tag || github.ref_name }}
           fetch-depth: 0
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7.1.0
         with:
           go-version-file: go.mod
           cache: true
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7.1.0
         with:
-          node-version: '22'
+          node-version: '26'
           cache: npm
           cache-dependency-path: tests/frontend/package-lock.json
       - name: Verify exact tag, clean source and native architecture
@@ -59,7 +59,7 @@ jobs:
         run: python3 scripts/ci-sign.py
       - name: Verify archive signature and release identity
         run: go run ./scripts/verify-update --version "$(cat VERSION)" --repo "$GITHUB_REPOSITORY" --commit "$(git rev-parse HEAD)"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: gopad-${{ inputs.tag || github.ref_name }}-darwin-arm64
           if-no-files-found: error
@@ -79,15 +79,15 @@ jobs:
       RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ inputs.tag || github.ref_name }}
           fetch-depth: 0
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7.1.0
         with:
           go-version-file: go.mod
           cache: true
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8.0.2
         with:
           name: gopad-${{ inputs.tag || github.ref_name }}-darwin-arm64
           path: build/release/darwin-arm64

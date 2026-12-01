@@ -11,8 +11,8 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-MYGO_VERSION = 'v0.7.3'
-UPDATER_SHA256 = '590c0e03913ec94c1e29c478ae62d348f5805da7d54f7c8dfb6a89b02b778219'
+MYGO_VERSION = 'v0.10.0'
+UPDATER_SHA256 = '73f6c7d21364915f480331267a8d961da49151785ce700d8ca55357ccd9dd744'
 
 
 def patched_source(source):

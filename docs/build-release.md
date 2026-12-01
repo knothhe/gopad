@@ -6,7 +6,7 @@
 
 ## 依赖与日常命令
 
-需要 macOS、Xcode Command Line Tools、`go.mod` 指定的 Go、Python 3.9+。界面测试使用 Node.js 22 和 npm 锁文件；应用运行不需要 Node。Dev 图标使用系统 AppKit 和 ImageIO 生成，无需安装 Python 第三方依赖：
+需要 macOS、Xcode Command Line Tools、`go.mod` 指定的 Go、Python 3.9+。界面测试使用 Node.js 26 LTS 和 npm 锁文件；应用运行不需要 Node。Dev 图标使用系统 AppKit 和 ImageIO 生成，无需安装 Python 第三方依赖：
 
 ```sh
 npm ci --prefix tests/frontend
@@ -114,7 +114,7 @@ make release-notes RELEASE_REPO=knothhe/gopad RELEASE_TAG=v0.1.1
 
 ZIP 解包仅接受预期 app bundle 内的条目，验证路径、符号链接、重复项和解压体积边界。普通安装与自动更新消费相同的最终签名 ZIP，发布核验从 ZIP 中读取构建身份。
 
-MyGo 上游 v0.7.3 尚无 ZIP 解包扩展点。本项目固定其版本与被适配源码的哈希，在忽略的临时目录中复制模块，通过临时 modfile 与 overlay 适配解包调用。`scripts/go.py` 统一供 Make、CI 和 MyGo CLI 的嵌套构建使用，不修改全局模块缓存；上游源码或 overlay 参数不匹配时停止，不能降级为不支持 ZIP 的正式构建。升级 MyGo 时应重新审查这一适配、合并上游的原生 ZIP 支持，并运行签名下载、受控解包和暂存集成测试。
+MyGo 上游 v0.10.0 尚无 ZIP 解包扩展点。本项目固定其版本与被适配源码的哈希，在忽略的临时目录中复制模块，通过临时 modfile 与 overlay 适配解包调用。`scripts/go.py` 统一供 Make、CI 和 MyGo CLI 的嵌套构建使用，不修改全局模块缓存；上游源码或 overlay 参数不匹配时停止，不能降级为不支持 ZIP 的正式构建。升级 MyGo 时应重新审查这一适配、合并上游的原生 ZIP 支持，并运行签名下载、受控解包和暂存集成测试。
 
 ## 失败恢复
 
